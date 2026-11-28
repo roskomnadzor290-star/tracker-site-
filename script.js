@@ -18,7 +18,6 @@ const employees = [
 ymaps.ready(init);
 
 function init() {
-    // Создаем карту
     const myMap = new ymaps.Map("map", {
         center: CENTER,
         zoom: 18,
@@ -38,11 +37,11 @@ function init() {
     const countEl = document.getElementById('count');
     if (countEl) countEl.textContent = employees.length;
 
-    // Цикл по сотрудникам (создание красных маячков)
+    // Цикл по сотрудникам
     employees.forEach((emp) => {
         const coords = [emp.lat, emp.lng];
 
-        // Создаем красную точку (через SVG)
+        // Создаем метку
         const placemark = new ymaps.Placemark(coords, {
             hintContent: emp.name,
             balloonContent: `
@@ -52,10 +51,8 @@ function init() {
                 <span style="color:#8a93a6">Адрес: ${emp.address}</span>
             `
         }, {
-            iconLayout: 'default#image',
-            iconImageHref: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"><circle cx="9" cy="9" r="9" fill="%23ff2d2d" stroke="white" stroke-width="2"/></svg>',
-            iconImageSize: [18, 18],
-            iconImageOffset: [-9, -9]
+            // Используем стандартную красную иконку Яндекса (она точно прогрузится)
+            preset: 'islands#redDotIcon'
         });
 
         myMap.geoObjects.add(placemark);
