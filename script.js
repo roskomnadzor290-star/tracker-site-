@@ -1,6 +1,7 @@
 // Координаты центра (Кострома, мкр. Давыдовский-3, 28)
 const CENTER = [57.742121, 41.006233];
 
+// Наш список из 9 сотрудников
 const employees = [
   { name: "Петрова Анна Сергеевна", role: "Заведующая отделением", birth: "07.11.1990", address: "мкр. Давыдовский-3, 28", lat: 57.742121, lng: 41.006233 },
   { name: "Волкова Елена Андреевна", role: "Сотрудник кассы", birth: "18.04.1995", address: "мкр. Давыдовский-3, 28", lat: 57.742140, lng: 41.006250 },
@@ -22,11 +23,9 @@ function init() {
         center: CENTER,
         zoom: 18,
         controls: ['zoomControl']
-    }, {
-        searchControlProvider: 'yandex#none'
     });
 
-    // Добавляем желтую метку отделения банка
+    // Желтая метка отделения банка
     const officePlacemark = new ymaps.Placemark(CENTER, {
         hintContent: 'Отделение банка',
         balloonContent: '<b>Отделение банка</b><br>мкр. Давыдовский-3, 28'
@@ -39,10 +38,11 @@ function init() {
     const countEl = document.getElementById('count');
     if (countEl) countEl.textContent = employees.length;
 
-    // Проходим по всем сотрудникам и добавляем красные метки
+    // Цикл по сотрудникам (создание красных маячков)
     employees.forEach((emp) => {
         const coords = [emp.lat, emp.lng];
 
+        // Создаем красную точку (через SVG)
         const placemark = new ymaps.Placemark(coords, {
             hintContent: emp.name,
             balloonContent: `
@@ -52,16 +52,15 @@ function init() {
                 <span style="color:#8a93a6">Адрес: ${emp.address}</span>
             `
         }, {
-            iconLayout: 'default#imageWithContent',
+            iconLayout: 'default#image',
             iconImageHref: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"><circle cx="9" cy="9" r="9" fill="%23ff2d2d" stroke="white" stroke-width="2"/></svg>',
             iconImageSize: [18, 18],
-            iconImageOffset: [-9, -9],
-            iconContentOffset: [0, 0]
+            iconImageOffset: [-9, -9]
         });
 
         myMap.geoObjects.add(placemark);
 
-        // Добавляем в левый список
+        // Добавление в левое меню
         if (list) {
             const li = document.createElement('li');
             li.innerHTML = `<b>${emp.name}</b><span>${emp.role} · ${emp.address}</span>`;
