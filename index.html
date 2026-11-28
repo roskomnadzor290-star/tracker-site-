@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мониторинг сотрудников — Кострома, Давыдовский-3</title>
   
+  <!-- Наши стили -->
   <link rel="stylesheet" href="style.css">
   
   <!-- Подключаем API Яндекс.Карт. Замените ВАШ_API_КЛЮЧ на свой! -->
@@ -13,6 +14,7 @@
 <body>
 
   <div id="app">
+    <!-- Левая панель -->
     <aside id="sidebar">
       <h1>Мониторинг</h1>
       <p class="subtitle">г. Кострома, мкр. Давыдовский-3, 28</p>
@@ -28,9 +30,12 @@
       </div>
     </aside>
 
+    <!-- Карта -->
     <main id="map"></main>
   </div>
 
-  <script src="script.js?v=2000"></script>
+  <!-- Подключаем наш скрипт с новой версией (v=2001), чтобы сбросить кэш -->
+  <script src="script.js?v=2001"></script>
+  
 </body>
 </html>
