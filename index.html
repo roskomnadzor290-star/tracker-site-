@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мониторинг сотрудников — Декабристов, 10к2</title>
+  <title>Мониторинг сотрудников — Кострома, Давыдовский-3</title>
   
-  <!-- Подключаем стили (наш CSS и библиотеку карт) -->
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  
+  <!-- Подключаем API Яндекс.Карт. Замените ВАШ_API_КЛЮЧ на свой! -->
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=ВАШ_API_КЛЮЧ&lang=ru_RU" type="text/javascript"></script>
 </head>
 <body>
 
   <div id="app">
-    <!-- Левая панель -->
     <aside id="sidebar">
       <h1>Мониторинг</h1>
-      <p class="subtitle">г. Москва, ул. Декабристов, 10к2</p>
+      <p class="subtitle">г. Кострома, мкр. Давыдовский-3, 28</p>
       
       <div class="status">
         <span class="dot"></span> Активных маячков: <b id="count">0</b>
@@ -28,14 +28,9 @@
       </div>
     </aside>
 
-    <!-- Сама карта -->
     <main id="map"></main>
   </div>
 
-  <!-- Подключаем скрипты -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <!-- v=999 нужен, чтобы браузер не кэшировал старый script.js с анимацией -->
-  <script src="script.js?v=999"></script>
-  
+  <script src="script.js?v=2000"></script>
 </body>
 </html>
